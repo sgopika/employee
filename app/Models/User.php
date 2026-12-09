@@ -9,9 +9,9 @@ use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use App\Models\LeaveApplication;
 
-#[Fillable(['name', 'email', 'password'])]
-#[Hidden(['password', 'remember_token'])]
+
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
@@ -31,4 +31,16 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    // Employee leave applications
+public function leaveApplications()
+{
+    return $this->hasMany(LeaveApplication::class, 'user_id');
+}
+
+// Leave applications processed by admin
+public function approvedLeaves()
+{
+    return $this->hasMany(LeaveApplication::class, 'approved_by');
+}
 }

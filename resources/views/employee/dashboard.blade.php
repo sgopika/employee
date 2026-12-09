@@ -14,7 +14,7 @@
                         </div>
                     @endif
 
-                   <a class="btn btn-primary" href="{{ route('emplist') }}">List of Employees</a>
+                   <a class="btn btn-primary" href="{{ route('leavelist') }}">Apply leave</a>
                 </div>
             </div>
         </div>

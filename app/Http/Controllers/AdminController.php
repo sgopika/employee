@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
+use App\Jobs\ProcessEmployeeJob;
 
 class AdminController extends Controller
 {
@@ -39,11 +40,13 @@ class AdminController extends Controller
         ]);
 
     $password='cdit1234';
-        User::create([
+       $employee= User::create([
             'name'=>$request->name,
             'email'=>$request->email,
             'password' => Hash::make($password),
         ]);
+
+        ProcessEmployeeJob::dispatch($employee);
         return  redirect()->route('emplist')->with('success', 'User added successfully!');
 
     }
